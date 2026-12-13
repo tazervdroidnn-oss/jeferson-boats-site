@@ -144,7 +144,7 @@ address{font-style:normal}
 .ph--c{grid-column:10/13;grid-row:1/4}
 .ph--d{grid-column:6/10;grid-row:3/5}
 .ph--e{grid-column:10/13;grid-row:4/5}
-.ph--e img{object-position:center 30%}
+.ph--e img{object-position:center 62%}
 .stay__facts{list-style:none;margin:clamp(2rem,4vw,3rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
 .stay__facts li{color:var(--muted);padding-top:1rem;border-top:3px solid var(--lago)}
 .stay__facts strong{display:block;font-family:var(--display);font-weight:800;color:var(--lago);font-size:1.1rem;margin-bottom:.25rem}
