@@ -283,7 +283,7 @@ address{font-style:normal}
   .hero__inner{padding-block:7rem 3.5rem}
   .hero__tag{font-size:.7rem;letter-spacing:.1em;padding:.45rem 1rem .45rem .8rem;margin-bottom:1.1rem}
   .hero__tag svg{width:1.6rem}
-  .hero__title{font-size:clamp(3rem,17vw,5.2rem)}
+  .hero__title{font-size:clamp(2.6rem,15vw,5.2rem)}
   .hero__ctas{width:100%;margin-top:1.5rem}
   .hero__ctas .btn{flex:1 1 12rem;min-height:3.25rem;font-size:.98rem}
   .hero__feats{display:grid;grid-template-columns:1fr 1fr;gap:1rem .75rem;margin-top:1.75rem}
@@ -319,7 +319,7 @@ address{font-style:normal}
   .contact__cards{grid-template-columns:1fr}
   .foot__copy{margin-left:0}
 }
-@media (max-width:420px){
+@media (max-width:600px){
   .stay__facts{grid-template-columns:1fr}
   .fishing__video{justify-self:center}
   .day{grid-template-columns:1fr;gap:1.1rem;padding:1.25rem 1rem}
@@ -358,7 +358,7 @@ address{font-style:normal}
 .lb__prev{left:clamp(.5rem,2vw,1.5rem)}
 .lb__next{right:clamp(.5rem,2vw,1.5rem)}
 @media (max-width:860px){.lb__prev,.lb__next{top:auto;bottom:1rem;translate:none}.lb{padding-bottom:5rem}.lb__img{max-height:calc(100dvh - 10rem)}}
-@media (max-width:1180px){.fishing__grid{grid-template-columns:1fr}.fishing__video{justify-self:center}}
+@media (max-width:1180px){.fishing__grid{grid-template-columns:minmax(0,1fr)}.fishing__video{justify-self:center}}
 
 .aerial{position:relative;padding-block:clamp(1rem,3vw,2rem) var(--sec);background:#081F38;color:#fff}
 .aerial__grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
