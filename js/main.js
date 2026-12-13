@@ -142,7 +142,8 @@
   const navLogo = document.querySelector('.nav__brand img');
   const heroLines = gsap.utils.toArray('.hero__title .line > span');
   gsap.set(heroLines, { yPercent: 110 });
-  gsap.set(['.hero__foot', '.hero__badge'], { autoAlpha: 0, y: 20 });
+  gsap.set(['.hero__tag', '.hero__foot'], { autoAlpha: 0, y: 20 });
+  gsap.set('.hero__swoosh', { scaleX: 0, transformOrigin: 'left center' });
   gsap.set('.nav', { autoAlpha: 0 });
   gsap.set(navLogo, { opacity: 0 });
 
@@ -173,7 +174,8 @@
        .to('.nav', { autoAlpha: 1, duration: 0.5, ease: 'power2.out' }, '<0.1')
        .from('.hero__media', { scale: 1.08, duration: 1.4, ease: 'expo.out' }, '<')
        .to(heroLines, { yPercent: 0, duration: 1, ease: 'expo.out', stagger: 0.1 }, '<0.2')
-       .to(['.hero__foot', '.hero__badge'], { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08, clearProps: 'transform' }, '<0.25');
+       .to(['.hero__tag', '.hero__foot'], { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08, clearProps: 'transform' }, '<0.25')
+          .to('.hero__swoosh', { scaleX: 1, duration: 0.9, ease: 'expo.out' }, '<0.1');
     out.call(() => { gsap.set(navLogo, { opacity: 1 }); gsap.set(logo, { opacity: 0 }); }, null, 0.5); // a logo pousou: troca pela do menu
     initScroll();
   });
