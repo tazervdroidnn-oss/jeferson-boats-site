@@ -169,6 +169,13 @@ address{font-style:normal}
 .gear span{display:block;color:rgba(255,255,255,.6);font-size:.88rem;margin-top:.1rem}
 .fishing__video{margin:0;justify-self:center;width:min(100%,400px);position:relative}
 .fishing__video video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:20px;background:var(--lago);border:2px solid var(--tucunare);box-shadow:0 30px 70px -20px rgba(0,0,0,.65)}
+.snd{position:absolute;top:1rem;right:1rem;display:flex;align-items:center;gap:.45rem;min-height:2.75rem;padding:.5rem .9rem;border:0;border-radius:999px;background:var(--tucunare);color:var(--ink);font:700 .85rem var(--body);cursor:pointer;transition:transform .2s ease}
+.snd:hover{transform:scale(1.04)}
+.snd:active{transform:scale(.97)}
+.snd svg{width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.snd .snd__on,.snd[aria-pressed="true"] .snd__off{display:none}
+.snd[aria-pressed="true"] .snd__on{display:inline}
+.snd[aria-pressed="true"]{background:rgba(6,24,43,.72);color:#fff}
 .fishing__video figcaption{position:absolute;left:1rem;bottom:1rem;padding:.45rem .85rem;border-radius:999px;background:rgba(6,24,43,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-size:.85rem;font-weight:600}
 
 /* Localização */

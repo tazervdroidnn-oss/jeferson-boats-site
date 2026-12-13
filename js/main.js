@@ -51,6 +51,14 @@
   // Vídeo da pescaria toca só quando visível
   const vid = document.querySelector('.fishing__video video');
   new IntersectionObserver(([en]) => en.isIntersecting ? vid.play().catch(() => {}) : vid.pause(), { threshold: 0.35 }).observe(vid);
+  // Som: navegadores só liberam áudio após um toque, então começa mudo com botão
+  const snd = document.querySelector('.snd');
+  snd.addEventListener('click', () => {
+    vid.muted = !vid.muted;
+    if (!vid.muted) { vid.currentTime = 0; vid.play().catch(() => {}); }
+    snd.setAttribute('aria-pressed', String(!vid.muted));
+    snd.querySelector('span').textContent = vid.muted ? 'Ativar som' : 'Desativar som';
+  });
 
   // Galeria dos pescadores: arrastar com o mouse e tocar para ampliar
   const track = document.querySelector('.anglers__track');
