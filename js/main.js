@@ -189,6 +189,13 @@
       gsap.fromTo(el.querySelector('img'), { scale: 1.25 }, { scale: 1, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
     });
 
+    // Pescaria: linha do tempo se desenha, diferenciais e vídeo entram
+    const fst = { trigger: '.day', start: 'top 80%', once: true };
+    gsap.timeline({ scrollTrigger: fst })
+      .from('.day li', { opacity: 0, x: -14, duration: 0.7, ease: 'power3.out', stagger: 0.18 })
+      .from('.gear li', { opacity: 0, y: 14, duration: 0.6, ease: 'power3.out', stagger: 0.08 }, '-=0.3');
+    gsap.from('.fishing__video', { opacity: 0, y: 40, scale: 0.96, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.fishing__video', start: 'top 85%', once: true } });
+
     // Parallax leve no fundo do contato
     gsap.to('.contact__bg', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'bottom top', scrub: true } });
 
