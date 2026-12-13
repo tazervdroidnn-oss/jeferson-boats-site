@@ -48,6 +48,21 @@
   };
   lenis ? lenis.on('scroll', e => onScroll(e.scroll)) : addEventListener('scroll', () => onScroll(scrollY), { passive: true });
 
+  // Cookies: só o mapa do Google grava cookies, então ele carrega apenas com o aceite
+  const cookieBox = document.querySelector('.cookie');
+  const map = document.querySelector('.place__map iframe');
+  const loadMap = () => { if (!map.src) map.src = map.dataset.src; map.hidden = false; document.querySelector('.place__load')?.remove(); };
+  let consent = null;
+  try { consent = localStorage.getItem('jb-cookies'); } catch (e) {}
+  if (consent === 'yes') loadMap();
+  else if (consent === null) cookieBox.hidden = false;
+  document.querySelectorAll('[data-cookie]').forEach(b => b.addEventListener('click', () => {
+    const yes = b.dataset.cookie === 'yes';
+    try { localStorage.setItem('jb-cookies', yes ? 'yes' : 'no'); } catch (e) {}
+    if (yes) loadMap();
+    cookieBox.hidden = true;
+  }));
+
   // Vídeo do hero pausa fora da tela: libera a GPU e a rolagem fica mais leve
   const hv = document.querySelector('.hero__media');
   new IntersectionObserver(([en]) => en.isIntersecting ? hv.play().catch(() => {}) : hv.pause()).observe(hv);
