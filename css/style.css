@@ -168,7 +168,7 @@ address{font-style:normal}
 .gear b{display:block;font-size:.98rem;font-weight:700}
 .gear span{display:block;color:rgba(255,255,255,.6);font-size:.88rem;margin-top:.1rem}
 .fishing__video{margin:0;justify-self:center;width:min(100%,400px);position:relative}
-.fishing__video video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:20px;background:var(--lago);box-shadow:0 0 0 2px var(--tucunare),0 30px 70px -20px rgba(0,0,0,.65),0 0 80px -10px rgba(29,92,158,.45)}
+.fishing__video video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:20px;background:var(--lago);border:2px solid var(--tucunare);box-shadow:0 30px 70px -20px rgba(0,0,0,.65)}
 .fishing__video figcaption{position:absolute;left:1rem;bottom:1rem;padding:.45rem .85rem;border-radius:999px;background:rgba(6,24,43,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-size:.85rem;font-weight:600}
 
 /* Localização */
