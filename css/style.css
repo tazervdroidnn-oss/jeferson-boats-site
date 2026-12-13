@@ -199,17 +199,17 @@ address{font-style:normal}
 .fishing__where svg{width:1.7rem;height:1.7rem;color:var(--tucunare)}
 .fishing__where b{display:block;color:#fff;font-family:var(--display);font-weight:800}
 .fishing__video{margin:0;justify-self:end;width:min(100%,410px);position:relative;padding:10px;border-radius:30px;background:rgba(6,24,43,.6);border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
-.fishing__video::before,.fishing__video::after{content:"";position:absolute;width:42%;height:38%;border:4px solid var(--tucunare);pointer-events:none}
-.fishing__video::before{top:-4px;left:-4px;border-right:0;border-bottom:0;border-radius:32px 0 0 0}
+.aerial__video::before,.aerial__video::after,.fishing__video::before,.aerial__video::after,.fishing__video::after{content:"";position:absolute;width:42%;height:38%;border:4px solid var(--tucunare);pointer-events:none}
+.aerial__video::before,.fishing__video::before{top:-4px;left:-4px;border-right:0;border-bottom:0;border-radius:32px 0 0 0}
 .fishing__video::after{bottom:-4px;right:-4px;border-left:0;border-top:0;border-radius:0 0 32px 0}
-.fishing__video video{display:block;width:100%;aspect-ratio:7/10;object-fit:cover;border-radius:22px;background:var(--lago);cursor:pointer}
+.aerial__video video,.fishing__video video{display:block;width:100%;aspect-ratio:7/10;object-fit:cover;border-radius:22px;background:var(--lago);cursor:pointer}
 .play{position:absolute;left:50%;top:50%;width:4.5rem;height:4.5rem;margin:-2.25rem 0 0 -2.25rem;border-radius:50%;border:3px solid var(--tucunare);background:rgba(6,24,43,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .25s ease,opacity .3s ease}
 .play svg{width:1.8rem;height:1.8rem;fill:currentColor;stroke:none;margin-left:3px}
 .play:hover{transform:scale(1.07)}
 .play:active{transform:scale(.96)}
 .fishing__video.is-playing .play{opacity:0;pointer-events:none}
-.fishing__video figcaption{position:absolute;left:1.6rem;right:1.6rem;bottom:1.6rem;display:flex;align-items:center;gap:.7rem;padding:.75rem 1rem;border-radius:12px;border-left:3px solid var(--tucunare);background:rgba(6,24,43,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:.98rem;font-style:italic}
-.fishing__video figcaption svg{flex:none;width:1.4rem;height:1.4rem;color:var(--tucunare);fill:var(--tucunare)}
+.aerial__video figcaption,.fishing__video figcaption{position:absolute;left:1.6rem;right:1.6rem;bottom:1.6rem;display:flex;align-items:center;gap:.7rem;padding:.75rem 1rem;border-radius:12px;border-left:3px solid var(--tucunare);background:rgba(6,24,43,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:.98rem;font-style:italic}
+.aerial__video figcaption svg,.fishing__video figcaption svg{flex:none;width:1.4rem;height:1.4rem;color:var(--tucunare);fill:var(--tucunare)}
 
 /* Localização */
 .place{padding-block:var(--sec)}
@@ -349,3 +349,13 @@ address{font-style:normal}
 .lb__next{right:clamp(.5rem,2vw,1.5rem)}
 @media (max-width:860px){.lb__prev,.lb__next{top:auto;bottom:1rem;translate:none}.lb{padding-bottom:5rem}.lb__img{max-height:calc(100dvh - 10rem)}}
 @media (max-width:1180px){.fishing__grid{grid-template-columns:1fr}.fishing__video{justify-self:center}}
+
+.aerial{position:relative;padding-block:clamp(1rem,3vw,2rem) var(--sec);background:#081F38;color:#fff}
+.aerial__grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.aerial__video{justify-self:start;width:min(100%,640px)}
+.aerial__video video{aspect-ratio:16/9;cursor:default}
+.aerial__video::before,.aerial__video::after{width:30%;height:45%}
+.aerial .title{color:#fff;font-size:clamp(2rem,3.6vw,3.25rem)}
+.aerial .title span{color:var(--tucunare)}
+.aerial .head__text{color:rgba(255,255,255,.78);margin-top:1.25rem;max-width:28rem;padding-left:1.25rem;border-left:3px solid var(--tucunare)}
+@media (max-width:860px){.aerial__grid{grid-template-columns:1fr}.aerial__text{order:-1}.aerial__video figcaption{left:1.2rem;right:auto;bottom:1.2rem;font-size:.85rem;padding:.5rem .8rem}}

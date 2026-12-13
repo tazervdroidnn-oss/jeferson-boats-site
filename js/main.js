@@ -51,6 +51,9 @@
   // Vídeo da pescaria toca só quando visível
   const vid = document.querySelector('.fishing__video video');
   new IntersectionObserver(([en]) => en.isIntersecting ? vid.play().catch(() => {}) : vid.pause(), { threshold: 0.35 }).observe(vid);
+  // Drone: só roda quando visível
+  const dv = document.querySelector('.aerial__video video');
+  new IntersectionObserver(([en]) => en.isIntersecting ? dv.play().catch(() => {}) : dv.pause(), { threshold: 0.35 }).observe(dv);
   // Play com som: a prévia roda muda; o botão reinicia o vídeo com áudio
   const fig = vid.closest('.fishing__video');
   const playBtn = fig.querySelector('.play');
@@ -183,7 +186,7 @@
   function initScroll() {
     // Títulos sobem linha a linha, depois a descrição conectada aparece
     document.querySelectorAll('[data-split]').forEach(h => {
-      const text = h.closest('.head, .anglers__head, .fishing__text, .place__text, .contact__inner')?.querySelector('.head__text');
+      const text = h.closest('.head, .anglers__head, .fishing__text, .place__text, .aerial__text, .contact__inner')?.querySelector('.head__text');
       const tl = gsap.timeline({ scrollTrigger: { trigger: h, start: 'top 82%', once: true } });
       if (window.SplitText) {
         const split = SplitText.create(h, { type: 'lines', mask: 'lines', linesClass: 'tline' });
