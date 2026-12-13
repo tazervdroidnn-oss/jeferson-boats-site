@@ -69,7 +69,9 @@
 
   // Galeria dos pescadores: arrastar com o mouse e tocar para ampliar
   const track = document.querySelector('.anglers__track');
-  const opens = [...track.querySelectorAll('.shot__open')];
+  // Grupos de fotos que abrem no visualizador: pescadores e hospedagem
+  const groups = [[...track.querySelectorAll('.shot__open')], [...document.querySelectorAll('.stay__grid .shot__open')]];
+  let opens = groups[0];
   let drag = null, moved = false;
   track.addEventListener('pointerdown', e => {
     if (e.pointerType === 'touch' || e.button !== 0) return; // toque já rola nativo
@@ -106,11 +108,12 @@
     lbCount.textContent = `${cur + 1} / ${opens.length}`;
     new Image().src = opens[(cur + 1) % opens.length].dataset.full; // pré-carrega a próxima
   };
-  opens.forEach((btn, i) => btn.addEventListener('click', () => {
+  groups.forEach(g => g.forEach((btn, i) => btn.addEventListener('click', () => {
+    opens = g;
     show(i);
     lb.showModal();
     lenis && lenis.stop();
-  }));
+  })));
   lb.addEventListener('close', () => { lenis && lenis.start(); opens[cur].focus({ preventScroll: true }); });
   lb.querySelector('.lb__close').addEventListener('click', () => lb.close());
   lb.querySelector('.lb__prev').addEventListener('click', () => show(cur - 1));
