@@ -48,6 +48,10 @@
   };
   lenis ? lenis.on('scroll', e => onScroll(e.scroll)) : addEventListener('scroll', () => onScroll(scrollY), { passive: true });
 
+  // Vídeo do hero pausa fora da tela: libera a GPU e a rolagem fica mais leve
+  const hv = document.querySelector('.hero__media');
+  new IntersectionObserver(([en]) => en.isIntersecting ? hv.play().catch(() => {}) : hv.pause()).observe(hv);
+
   // Vídeo da pescaria toca só quando visível
   const vid = document.querySelector('.fishing__video video');
   new IntersectionObserver(([en]) => en.isIntersecting ? vid.play().catch(() => {}) : vid.pause(), { threshold: 0.35 }).observe(vid);
@@ -153,10 +157,12 @@
   gsap.set('.nav', { autoAlpha: 0 });
   gsap.set(navLogo, { opacity: 0 });
 
+  // A intro espera só o que aparece logo depois dela (a capa do hero), não a página inteira
   const loaded = new Promise(r => {
-    if (document.readyState === 'complete') r();
-    else addEventListener('load', r, { once: true });
-    setTimeout(r, 3500); // shortcut: teto de espera em rede lenta; a página segue mesmo sem tudo carregado
+    const poster = new Image();
+    poster.src = document.querySelector('.hero__media').poster;
+    poster.decode().then(r, r);
+    setTimeout(r, 1500); // shortcut: teto de espera em rede lenta; a página segue mesmo sem a capa
   });
 
   const tl = gsap.timeline();
@@ -167,9 +173,7 @@
   Promise.all([seen ? null : loaded, document.fonts.ready, new Promise(r => tl.eventCallback('onComplete', r))]).then(() => {
     const from = logo.getBoundingClientRect();
     const to = navLogo.getBoundingClientRect();
-    const out = gsap.timeline({
-      onComplete: () => { intro.remove(); root.classList.remove('is-loading'); lenis && lenis.start(); ScrollTrigger.refresh(); }
-    });
+    const out = gsap.timeline();
     out.to(logo, {
          x: to.left + to.width / 2 - (from.left + from.width / 2),
          y: to.top + to.height / 2 - (from.top + from.height / 2),
@@ -182,7 +186,11 @@
        .to(heroLines, { yPercent: 0, duration: 1, ease: 'expo.out', stagger: 0.1 }, '<0.2')
        .to(['.hero__tag', '.hero__foot'], { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08, clearProps: 'transform' }, '<0.25')
           .to('.hero__swoosh', { scaleX: 1, duration: 0.9, ease: 'expo.out' }, '<0.1');
-    out.call(() => { gsap.set(navLogo, { opacity: 1 }); gsap.set(logo, { opacity: 0 }); }, null, 0.5); // a logo pousou: troca pela do menu
+    // a logo pousou: troca pela do menu e libera a rolagem já aqui, sem esperar o texto do hero terminar de entrar
+    out.call(() => {
+      gsap.set(navLogo, { opacity: 1 });
+      intro.remove(); root.classList.remove('is-loading'); lenis && lenis.start(); ScrollTrigger.refresh();
+    }, null, 0.5);
     initScroll();
   });
 
