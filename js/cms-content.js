@@ -1,3 +1,4 @@
+import {extraBaseline,applyExtra} from "./cms-extra.js";
 export const fields = [
  ["pacotes","#pacotes .head__text","Descrição dos pacotes"],
  ["pescadores","#pescadores .head__text","Descrição dos pescadores"],
@@ -17,7 +18,7 @@ export function photo(node) {
 }
 export function baseline(doc) {
  const stay=doc.querySelector("#hospedagem");
- return {texts:Object.fromEntries(fields.flatMap(([id,sel])=>{const e=doc.querySelector(sel);return e?[[id,e.textContent.trim()]]:[]})),
+ return {extra:extraBaseline(doc),texts:Object.fromEntries(fields.flatMap(([id,sel])=>{const e=doc.querySelector(sel);return e?[[id,e.textContent.trim()]]:[]})),
  anglers:[...doc.querySelectorAll(".anglers__track figure")].map(photo),
  waters:[...doc.querySelectorAll("#lago-e-rio .water img")].map(img=>({src:img.getAttribute("src"),full:img.getAttribute("src"),alt:img.alt,srcset:img.getAttribute("srcset")||"",sizes:img.getAttribute("sizes")||"",width:img.width||900,height:img.height||1200})),
  stays:[{id:"marion",title:stay.querySelector("h2").innerHTML.replace(/<br\s*\/?\s*>/gi," ").replace(/<[^>]*>/g,"").trim(),description:stay.querySelector(".head__text").textContent.trim(),photos:[...stay.querySelectorAll(".stay__grid figure")].map(photo),facts:[...stay.querySelectorAll(".stay__facts li")].map(e=>({title:e.querySelector("strong").textContent,description:[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join("").trim()}))}]};
@@ -42,6 +43,7 @@ function figure(p,kind){
 export function applyContent(data){
  if(!data||!Array.isArray(data.anglers)||!Array.isArray(data.stays)||!Array.isArray(data.waters))return;
  for(const [id,sel] of fields){const e=document.querySelector(sel);if(e&&typeof data.texts?.[id]==="string"&&e.textContent.trim()!==data.texts[id])e.textContent=data.texts[id];}
+ applyExtra(data.extra);
  const track=document.querySelector(".anglers__track");
  const shots=data.anglers.map(p=>figure(p,"angler")).filter(Boolean);
  const end=track.querySelector(".shot--end");track.replaceChildren(...shots,...(end?[end]:[]));
