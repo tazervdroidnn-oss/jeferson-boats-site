@@ -89,7 +89,7 @@
   // Galeria dos pescadores: arrastar com o mouse e tocar para ampliar
   const track = document.querySelector('.anglers__track');
   // Grupos de fotos que abrem no visualizador: pescadores e hospedagem
-  const groups = [[...track.querySelectorAll('.shot__open')], ...Array.from(document.querySelectorAll('.stay__grid'), grid => [...grid.querySelectorAll('.shot__open')])];
+  const groups = [[...track.querySelectorAll('.shot__open')], ...Array.from(document.querySelectorAll('.stay__grid, .fleet__gallery'), grid => [...grid.querySelectorAll('.shot__open')])];
   let opens = groups[0];
   let drag = null, moved = false;
   track.addEventListener('pointerdown', e => {

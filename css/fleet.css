@@ -1,0 +1,20 @@
+#embarcacoes[hidden],#fleet-nav[hidden]{display:none!important}
+.fleet{background:var(--nevoa);color:var(--lago);padding:var(--sec) 0;border-top:1px solid #d0dce6;scroll-margin-top:90px}
+.fleet__kicker{font-size:.75rem;letter-spacing:.16em;font-weight:800;margin-bottom:1.25rem;color:var(--muted)}
+.fleet__cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(16px,2.5vw,32px);margin-top:2.75rem;align-items:start}
+.fleet__card{background:white;border:1px solid #d0dce6;border-radius:var(--r);overflow:hidden;min-width:0}
+.fleet__gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--lago)}
+.fleet__photo{margin:0;min-width:0;overflow:hidden;background:var(--lago)}
+.fleet__photo--cover{grid-column:1/-1}
+.fleet__photo .shot__open{display:block;width:100%;border:0;padding:0;background:transparent;cursor:zoom-in}
+.fleet__photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.fleet__photo--cover img{aspect-ratio:16/9}
+.fleet__photo figcaption{color:white;font-size:.8rem;padding:.35rem}
+.fleet__info{padding:clamp(18px,3vw,30px);display:grid;gap:14px}
+.fleet__name{font-size:clamp(1.25rem,2.3vw,1.85rem);overflow-wrap:anywhere;line-height:1.2}
+.fleet__description{color:var(--muted);overflow-wrap:anywhere;white-space:pre-line}
+.fleet__specs{margin:0;display:grid;gap:0;border-top:1px solid #e0e7ee}
+.fleet__specs div{display:flex;gap:12px;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid #e0e7ee;font-size:.92rem}
+.fleet__specs dt{color:var(--muted)}.fleet__specs dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere;min-width:0}
+.fleet__info .btn{justify-self:start;margin-top:6px}
+@media(max-width:600px){.fleet__cards{grid-template-columns:minmax(0,1fr);margin-top:1.5rem}.fleet__info .btn{width:100%}.fleet__gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}

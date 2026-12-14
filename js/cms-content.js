@@ -18,7 +18,7 @@ export function photo(node) {
 }
 export function baseline(doc) {
  const stay=doc.querySelector("#hospedagem");
- return {extra:extraBaseline(doc),texts:Object.fromEntries(fields.flatMap(([id,sel])=>{const e=doc.querySelector(sel);return e?[[id,e.textContent.trim()]]:[]})),
+ return {fleet:{title:"Conheça nossa frota.",description:"Embarcações preparadas para a pesca esportiva no Lago do Manso e no Rio Manso.",visible:true,boats:[]},extra:extraBaseline(doc),texts:Object.fromEntries(fields.flatMap(([id,sel])=>{const e=doc.querySelector(sel);return e?[[id,e.textContent.trim()]]:[]})),
  anglers:[...doc.querySelectorAll(".anglers__track figure")].map(photo),
  waters:[...doc.querySelectorAll("#lago-e-rio .water img")].map(img=>({src:img.getAttribute("src"),full:img.getAttribute("src"),alt:img.alt,srcset:img.getAttribute("srcset")||"",sizes:img.getAttribute("sizes")||"",width:img.width||900,height:img.height||1200})),
  stays:[{id:"marion",title:stay.querySelector("h2").innerHTML.replace(/<br\s*\/?\s*>/gi," ").replace(/<[^>]*>/g,"").trim(),description:stay.querySelector(".head__text").textContent.trim(),photos:[...stay.querySelectorAll(".stay__grid figure")].map(photo),facts:[...stay.querySelectorAll(".stay__facts li")].map(e=>({title:e.querySelector("strong").textContent,description:[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join("").trim()}))}]};
@@ -44,6 +44,7 @@ export function applyContent(data){
  if(!data||!Array.isArray(data.anglers)||!Array.isArray(data.stays)||!Array.isArray(data.waters))return;
  for(const [id,sel] of fields){const e=document.querySelector(sel);if(e&&typeof data.texts?.[id]==="string"&&e.textContent.trim()!==data.texts[id])e.textContent=data.texts[id];}
  applyExtra(data.extra);
+ applyFleet(data.fleet);
  const track=document.querySelector(".anglers__track");
  const shots=data.anglers.map(p=>figure(p,"angler")).filter(Boolean);
  const end=track.querySelector(".shot--end");track.replaceChildren(...shots,...(end?[end]:[]));
@@ -61,4 +62,36 @@ export function applyContent(data){
  if(s.facts?.length){const facts=el("ul","stay__facts");for(const fact of s.facts){const li=el("li");li.append(el("strong","",fact.title),document.createTextNode(fact.description));facts.append(li);}wrap.append(facts);}
  }
  document.querySelectorAll("#lago-e-rio .water img").forEach((img,i)=>{if(data.waters[i])imageAttrs(img,data.waters[i]);});
+}
+
+function applyFleet(fleet){
+ const section=document.querySelector("#embarcacoes"),nav=document.querySelector("#fleet-nav");
+ if(!section||!nav||!fleet||fleet.visible===false||!Array.isArray(fleet.boats))return;
+ const grid=section.querySelector(".fleet__cards");
+ const cards=[];
+ for(const boat of fleet.boats){
+  if(!boat||boat.visible===false||!Array.isArray(boat.photos))continue;
+  const photos=boat.photos.filter(p=>p&&safeImage(p.src));if(!photos.length)continue;
+  const card=el("article","fleet__card"),gallery=el("div","fleet__gallery");
+  for(const [i,p] of photos.entries()){
+   const fig=figure({...p,alt:p.alt||boat.name||"Embarcação Jeferson Boats"},"stay");if(!fig)continue;
+   fig.className=i===0?"fleet__photo fleet__photo--cover":"fleet__photo";gallery.append(fig);
+  }
+  if(!gallery.children.length)continue;
+  const info=el("div","fleet__info");
+  info.append(el("h3","fleet__name",boat.name||"Embarcação"));
+  if(boat.description)info.append(el("p","fleet__description",boat.description));
+  const specs=el("dl","fleet__specs");
+  for(const [label,value] of [["Modelo",boat.model],["Motor",boat.motor],["Capacidade",boat.capacity]]){
+   if(!value)continue;const item=el("div");item.append(el("dt","",label),el("dd","",value));specs.append(item);
+  }
+  if(specs.children.length)info.append(specs);
+  const link=el("a","btn btn--sun","Consultar disponibilidade");
+  link.href="https://wa.me/5565993224897?text="+encodeURIComponent("Olá! Gostaria de informações sobre a embarcação "+(boat.name||"Jeferson Boats")+".");link.target="_blank";link.rel="noopener";info.append(link);
+  card.append(gallery,info);cards.push(card);
+ }
+ if(!cards.length)return;
+ section.querySelector(".title").textContent=fleet.title||"Conheça nossa frota.";
+ section.querySelector(".head__text").textContent=fleet.description||"";
+ grid.replaceChildren(...cards);section.hidden=false;nav.hidden=false;
 }
