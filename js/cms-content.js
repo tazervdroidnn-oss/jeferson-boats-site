@@ -4,6 +4,8 @@ export const fields = [
  ["recordes","#recordes .rec__lead","Descrição dos recordes"],
  ["pescaria","#pescaria .head__text","Descrição da pescaria"],
  ["aguas","#lago-e-rio .head__text","Descrição do lago e rio"],
+ ["agua-lago","#lago-e-rio .water:not(.water--top) .water__text","Descrição do Lago do Manso"],
+ ["agua-rio","#lago-e-rio .water--top .water__text","Descrição do Rio Manso"],
  ["lago","#lago .head__text","Descrição do lago"],
  ["localizacao","#localizacao .head__text","Descrição da localização"],
  ["depoimentos","#depoimentos .head__text","Descrição dos depoimentos"],
@@ -44,12 +46,16 @@ export function applyContent(data){
  const shots=data.anglers.map(p=>figure(p,"angler")).filter(Boolean);
  const end=track.querySelector(".shot--end");track.replaceChildren(...shots,...(end?[end]:[]));
  const section=document.querySelector("#hospedagem"),wrap=section.querySelector(".wrap");
- const originalTitle=wrap.querySelector("h2").textContent.trim();
+ const originalHead=wrap.querySelector(".head").cloneNode(true);
+ const originalClasses=[...wrap.querySelectorAll(".stay__grid figure")].map(e=>e.className);
+ const originalName=originalHead.querySelector("h2").innerHTML.replace(/<br\s*\/?\s*>/gi," ").replace(/<[^>]*>/g,"").trim();
  wrap.replaceChildren();
- if(!data.stays.length){section.hidden=true;return;}
+ if(!data.stays.length)section.hidden=true;
  for(const s of data.stays){
- const head=el("div","head"),h=el("h2","title",s.title);h.dataset.split="";head.append(h,el("p","head__text",s.description));wrap.append(head);
- const grid=el("div","stay__grid cms-stay-grid");grid.append(...(s.photos||[]).map(p=>figure(p,"stay")).filter(Boolean));wrap.append(grid);
+ const head=s.id==="marion"?originalHead:el("div","head");
+ if(s.id==="marion"){if(s.title!==originalName)head.querySelector("h2").textContent=s.title;head.querySelector(".head__text").textContent=s.description;}else{const h=el("h2","title",s.title);h.dataset.split="";head.append(h,el("p","head__text",s.description));}wrap.append(head);
+ const preserve=s.id==="marion"&&s.photos.length===originalClasses.length;
+ const grid=el("div",preserve?"stay__grid":"stay__grid cms-stay-grid");grid.append(...s.photos.map((p,i)=>{const f=figure(p,"stay");if(f&&preserve)f.className=originalClasses[i];return f;}).filter(Boolean));wrap.append(grid);
  if(s.facts?.length){const facts=el("ul","stay__facts");for(const fact of s.facts){const li=el("li");li.append(el("strong","",fact.title),document.createTextNode(fact.description));facts.append(li);}wrap.append(facts);}
  }
  document.querySelectorAll("#lago-e-rio .water img").forEach((img,i)=>{if(data.waters[i])imageAttrs(img,data.waters[i]);});
