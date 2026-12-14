@@ -255,4 +255,20 @@
       return () => track.classList.remove('is-pinned');
     });
   }
+
+  // Pedido de reserva: o navegador valida os campos, aqui só monta o texto e abre o WhatsApp
+  const form = document.getElementById('reserva');
+  if (form) form.addEventListener('submit', e => {
+    e.preventDefault();
+    const f = form.elements;
+    const lines = [
+      `Olá, Jeferson! Sou ${f.nome.value.trim()}.`,
+      `Pacote: ${f.pacote.value}`,
+      `Onde quero pescar: ${f.onde.value}`,
+      `Pescadores: ${f.qtd.value}`,
+      f.data.value.trim() && `Data desejada: ${f.data.value.trim()}`,
+      f.msg.value.trim()
+    ].filter(Boolean);
+    window.open('https://wa.me/5565993224897?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+  });
 })();
