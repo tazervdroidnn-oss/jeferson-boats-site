@@ -16,7 +16,7 @@
 <link rel="preload" as="image" href="img/logo.webp" fetchpriority="high">
 <link rel="preload" as="image" href="img/hero-poster.webp" fetchpriority="high">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=18">
+<link rel="stylesheet" href="css/style.css?v=20">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -73,7 +73,16 @@
         </ul>
       </div>
     </div>
-    <svg class="hero__wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110C380 120 620 40 900 50S1300 20 1440 0"/><path d="M0 120C420 118 660 70 960 72S1320 50 1440 34"/></svg>
+    <svg class="hero__wave" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="waveGold" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#B8862B"/><stop offset=".45" stop-color="#F6C21C"/><stop offset=".72" stop-color="#FFE7A0"/><stop offset="1" stop-color="#D9A22A"/></linearGradient>
+        <linearGradient id="waveBand" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0B2A4A" stop-opacity=".2"/><stop offset=".7" stop-color="#143B63"/><stop offset="1" stop-color="#1D4C7E"/></linearGradient>
+      </defs>
+      <path class="hero__wave-band" d="M0 170C360 162 700 122 1000 117S1340 96 1440 48V132C1380 138 1240 150 1100 153S500 172 0 177Z" fill="url(#waveBand)"/>
+      <path class="hero__wave-sea" d="M0 177C500 172 960 156 1100 153S1380 138 1440 132V200H0Z"/>
+      <path class="hero__wave-gold" d="M0 170C360 162 700 122 1000 117S1340 96 1440 48" stroke="url(#waveGold)"/>
+      <path class="hero__wave-gold hero__wave-gold--thin" d="M0 175C380 168 720 131 1020 127S1360 110 1440 72" stroke="url(#waveGold)"/>
+    </svg>
   </section>
 
   <!-- 2. Pacotes e valores -->
