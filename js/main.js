@@ -73,6 +73,21 @@
   // Drone: só roda quando visível
   const dv = document.querySelector('.aerial__video video');
   new IntersectionObserver(([en]) => en.isIntersecting ? dv.play().catch(() => {}) : dv.pause(), { threshold: 0.35 }).observe(dv);
+  // Pousada JM: cada vídeo da faixa só roda quando aparece; setas rolam um cartão
+  const jmTrack = document.querySelector('.jm__track');
+  const jmIO = new IntersectionObserver(ens => ens.forEach(en => en.isIntersecting ? en.target.play().catch(() => {}) : en.target.pause()), { threshold: 0.5 });
+  jmTrack.querySelectorAll('video').forEach(v => jmIO.observe(v));
+  const jmArrows = document.querySelectorAll('.jm__arrow');
+  const jmEdges = () => {
+    jmArrows[0].disabled = jmTrack.scrollLeft < 4;
+    jmArrows[1].disabled = jmTrack.scrollLeft > jmTrack.scrollWidth - jmTrack.clientWidth - 4;
+  };
+  jmArrows.forEach(b => b.addEventListener('click', () => {
+    const step = jmTrack.querySelector('.jm__item').offsetWidth + 16;
+    jmTrack.scrollBy({ left: b.dataset.dir * step * (innerWidth > 860 ? 2 : 1), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }));
+  jmTrack.addEventListener('scroll', jmEdges, { passive: true });
+  jmEdges();
   // Play com som: a prévia roda muda; o botão reinicia o vídeo com áudio
   const fig = vid.closest('.fishing__video');
   const playBtn = fig.querySelector('.play');
@@ -89,7 +104,7 @@
   // Galeria dos pescadores: arrastar com o mouse e tocar para ampliar
   const track = document.querySelector('.anglers__track');
   // Grupos de fotos que abrem no visualizador: pescadores e hospedagem
-  const groups = [[...track.querySelectorAll('.shot__open')], ...Array.from(document.querySelectorAll('.stay__grid, .fleet__gallery'), grid => [...grid.querySelectorAll('.shot__open')])];
+  const groups = [[...track.querySelectorAll('.shot__open')], ...Array.from(document.querySelectorAll('.stay__grid, .fleet__gallery, .jm__track'), grid => [...grid.querySelectorAll('.shot__open')])];
   let opens = groups[0];
   let drag = null, moved = false;
   track.addEventListener('pointerdown', e => {
