@@ -7,4 +7,4 @@ try {
  if(rows?.[0]?.payload)applyContent(rows[0].payload);
  }
 } catch(e){console.warn("Conteúdo remoto indisponível; usando conteúdo original.",e);}
-finally { await import("./main.js?v=19"); }
+finally { await import("./main.js?v=20"); }

@@ -205,7 +205,7 @@
   tl.fromTo(logo, { opacity: op, scale: 0.92 + 0.08 * op }, { opacity: 1, scale: 1, duration: 0.3 * (1 - op), ease: 'power2.out' })
     .to({}, { duration: seen ? 0 : Math.max(0, 1 - performance.now() / 1000) });
 
-  Promise.all([seen ? null : loaded, document.fonts.ready, document.fonts.load('900 1em Montserrat').catch(() => {}), new Promise(r => tl.eventCallback('onComplete', r))]).then(() => {
+  Promise.all([seen ? null : loaded, document.fonts.ready, new Promise(r => tl.eventCallback('onComplete', r))]).then(() => {
     const from = logo.getBoundingClientRect();
     const to = navLogo.getBoundingClientRect();
     const out = gsap.timeline();
