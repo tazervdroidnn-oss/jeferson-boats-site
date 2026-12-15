@@ -47,6 +47,11 @@ address{font-style:normal}
 .intro{display:none}
 .js .intro{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:var(--lago);pointer-events:none}
 .intro__logo{position:relative;width:clamp(160px,22vw,260px);opacity:0;will-change:transform,opacity;transform-origin:center}
+/* a logo entra só com CSS, no primeiro quadro, sem esperar os scripts; o GSAP assume depois */
+.js .intro__logo{animation:introIn .7s cubic-bezier(.2,.7,.2,1) .05s both}
+.js .intro{animation:introSafety .5s ease 8s forwards} /* rede de segurança: some sozinha se os scripts falharem */
+@keyframes introIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes introSafety{to{opacity:0;visibility:hidden}}
 .is-loading{overflow:hidden}
 
 /* Navegação */

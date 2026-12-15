@@ -63,6 +63,9 @@
     cookieBox.hidden = true;
   }));
 
+  const posters = () => document.querySelectorAll('video[data-poster]').forEach(v => { v.poster = v.dataset.poster; });
+  document.readyState === 'complete' ? posters() : addEventListener('load', posters, { once: true });
+
   // Vídeo do hero pausa fora da tela: libera a GPU e a rolagem fica mais leve
   const hv = document.querySelector('.hero__media');
   new IntersectionObserver(([en]) => en.isIntersecting ? hv.play().catch(() => {}) : hv.pause()).observe(hv);
@@ -195,12 +198,14 @@
     setTimeout(r, 1500); // shortcut: teto de espera em rede lenta; a página segue mesmo sem a capa
   });
 
+  // A logo já entrou por CSS: o GSAP herda o ponto em que ela está e só completa ~1s de tela
+  const op = +getComputedStyle(logo).opacity;
+  logo.style.animation = 'none'; intro.style.animation = 'none';
   const tl = gsap.timeline();
-  if (seen) tl.timeScale(3);
-  tl.fromTo(logo, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.7, ease: 'power2.out' })
-    .to({}, { duration: 0.35 }); // breve pausa com a logo parada
+  tl.fromTo(logo, { opacity: op, scale: 0.92 + 0.08 * op }, { opacity: 1, scale: 1, duration: 0.3 * (1 - op), ease: 'power2.out' })
+    .to({}, { duration: seen ? 0 : Math.max(0, 1 - performance.now() / 1000) });
 
-  Promise.all([seen ? null : loaded, document.fonts.ready, new Promise(r => tl.eventCallback('onComplete', r))]).then(() => {
+  Promise.all([seen ? null : loaded, document.fonts.ready, document.fonts.load('900 1em Montserrat').catch(() => {}), new Promise(r => tl.eventCallback('onComplete', r))]).then(() => {
     const from = logo.getBoundingClientRect();
     const to = navLogo.getBoundingClientRect();
     const out = gsap.timeline();
