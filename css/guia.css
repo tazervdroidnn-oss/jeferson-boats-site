@@ -1,0 +1,42 @@
+/* Página: guia de pesca no Lago do Manso */
+.gnav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:1.5rem;padding:.55rem clamp(1.25rem,3vw,2.5rem);background:var(--lago);color:#fff}
+.gnav__link{margin-left:auto;font-weight:600;font-size:.95rem;text-decoration:none}
+.gnav__link:hover{text-decoration:underline;text-underline-offset:.3em}
+.ghero{background:var(--ink);color:#fff;padding-block:clamp(3rem,6vw,5.5rem)}
+.ghero__grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.ghero h1{font-size:clamp(2.7rem,6.4vw,5.6rem);font-style:italic;text-transform:uppercase;line-height:.92;letter-spacing:-.035em}
+.ghero h1 span{color:var(--tucunare)}
+.ghero__lead{margin-top:1.75rem;max-width:36rem;font-size:clamp(1.05rem,1.45vw,1.25rem);color:rgba(255,255,255,.88)}
+.ghero__pic{margin:0}
+.ghero__pic img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 0;border-radius:var(--r)}
+.gsec{padding-block:clamp(4rem,8vw,7rem)}
+.gsec--white{background:#fff}
+.gsec--dark{background:var(--lago);color:#fff}
+.gsec--dark .title{color:#fff}
+.gsec--dark .head__text{color:rgba(255,255,255,.8)}
+.gsec .title{font-size:clamp(2.1rem,4.6vw,3.9rem)}
+.gday{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.gday li{border-top:3px solid var(--tucunare);padding-top:1.25rem}
+.gday time{font-family:var(--display);font-weight:900;font-size:2rem;color:var(--manso)}
+.gday h3,.gtwo h3{font-size:1.3rem;line-height:1.2;color:var(--lago);margin-block:.4rem .6rem}
+.gtwo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);margin-bottom:2.5rem}
+.gtwo ul{list-style:none;margin:1rem 0 0;padding:0}
+.gtwo li{padding:.8rem 0;border-top:1px solid rgba(11,42,74,.15)}
+.gfish{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem)}
+.gfish img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 75%;border-radius:var(--r)}
+.gfish h3{font-size:1.6rem;margin:1.4rem 0 .6rem;color:var(--tucunare)}
+.gfish p{color:rgba(255,255,255,.85);max-width:34rem}
+.grec{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.grec figure{margin:0}
+.grec img{width:100%;border-radius:var(--r)}
+.grec p{margin-top:1.4rem;max-width:36rem}
+.glink{display:inline-block;margin-top:1.4rem;color:var(--manso);font-weight:700;text-underline-offset:.25em}
+.gfaq__title{margin-bottom:2.5rem}
+.gend{background:var(--ink);color:#fff;padding-block:clamp(4rem,8vw,6.5rem)}
+.gend h2{font-size:clamp(2rem,4.6vw,3.8rem);max-width:18ch;margin-bottom:2rem}
+@media (max-width:860px){
+  .ghero__grid,.gday,.gtwo,.gfish,.grec{grid-template-columns:1fr}
+  .gsec .head{grid-template-columns:1fr}
+  .gnav__link{display:none}
+  .gnav .btn{margin-left:auto}
+}

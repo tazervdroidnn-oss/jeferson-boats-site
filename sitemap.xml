@@ -8,4 +8,9 @@
     <image:image><image:loc>https://www.jefersonboats.com.br/img/og-image.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.jefersonboats.com.br/img/hero-poster.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://www.jefersonboats.com.br/guia-de-pesca-lago-do-manso</loc>
+    <lastmod>2026-12-28</lastmod>
+    <image:image><image:loc>https://www.jefersonboats.com.br/img/pesca-07.webp</image:loc></image:image>
+  </url>
 </urlset>
